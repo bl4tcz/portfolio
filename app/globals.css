@@ -3,86 +3,61 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Paper background, ink text, nothing else. */
 :root {
-  --portfolio-background: #101011;
-  --portfolio-foreground: #c7c7cc;
-  --portfolio-secondary: #6f717b;
-  --portfolio-line-height: calc(1.25 / 0.875);
-  --portfolio-letter-spacing: -0.01em;
-
-  --background: var(--portfolio-background);
-  --foreground: var(--portfolio-foreground);
-  --card: #141417;
-  --card-foreground: var(--portfolio-foreground);
-  --popover: #141417;
-  --popover-foreground: var(--portfolio-foreground);
-  --primary: var(--portfolio-foreground);
-  --primary-foreground: var(--portfolio-background);
-  --secondary: rgba(111, 113, 123, 0.1);
-  --secondary-foreground: var(--portfolio-secondary);
-  --muted: rgba(111, 113, 123, 0.12);
-  --muted-foreground: var(--portfolio-secondary);
-  --accent: rgba(199, 199, 204, 0.08);
-  --accent-foreground: var(--portfolio-foreground);
-  --destructive: #ff3535;
-  --destructive-foreground: #1b1b1e;
-  --border: rgba(199, 199, 204, 0.16);
-  --input: rgba(199, 199, 204, 0.22);
-  --ring: rgba(199, 199, 204, 0.35);
-  --chart-1: #9ba0ff;
-  --chart-2: #8ad7ff;
-  --chart-3: #bcb0ff;
-  --chart-4: #ffd17c;
-  --chart-5: #ff9eb0;
-  --radius: 0.75rem;
-  --sidebar: rgba(20, 20, 23, 0.9);
-  --sidebar-foreground: var(--portfolio-foreground);
-  --sidebar-primary: var(--portfolio-foreground);
-  --sidebar-primary-foreground: var(--portfolio-background);
-  --sidebar-accent: rgba(199, 199, 204, 0.08);
-  --sidebar-accent-foreground: var(--portfolio-foreground);
-  --sidebar-border: rgba(199, 199, 204, 0.16);
-  --sidebar-ring: rgba(199, 199, 204, 0.3);
+  --background: #faf9f6;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --primary: #151515;
+  --primary-foreground: #faf9f6;
+  --secondary: #f0eee9;
+  --secondary-foreground: #3d3d3d;
+  --muted: #f0eee9;
+  --muted-foreground: #5c5c58;
+  --accent: #e6f0f1;
+  --accent-foreground: #0f5e6e;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --border: #e3e0d8;
+  --input: #d6d3ca;
+  --ring: #151515;
+  --radius: 0.5rem;
 }
 
-.dark {
-  --background: var(--portfolio-background);
-  --foreground: var(--portfolio-foreground);
-  --card: #16161a;
-  --card-foreground: var(--portfolio-foreground);
-  --popover: #16161a;
-  --popover-foreground: var(--portfolio-foreground);
-  --primary: var(--portfolio-foreground);
-  --primary-foreground: var(--portfolio-background);
-  --secondary: rgba(111, 113, 123, 0.18);
-  --secondary-foreground: var(--portfolio-secondary);
-  --muted: rgba(111, 113, 123, 0.16);
-  --muted-foreground: var(--portfolio-secondary);
-  --accent: rgba(199, 199, 204, 0.12);
-  --accent-foreground: var(--portfolio-foreground);
-  --destructive: #ff5f5f;
-  --destructive-foreground: #1b1b1e;
-  --border: rgba(199, 199, 204, 0.22);
-  --input: rgba(199, 199, 204, 0.28);
-  --ring: rgba(199, 199, 204, 0.4);
-  --sidebar: rgba(16, 16, 17, 0.92);
-  --sidebar-foreground: var(--portfolio-foreground);
-  --sidebar-primary: var(--portfolio-foreground);
-  --sidebar-primary-foreground: var(--portfolio-background);
-  --sidebar-accent: rgba(199, 199, 204, 0.12);
-  --sidebar-accent-foreground: var(--portfolio-foreground);
-  --sidebar-border: rgba(199, 199, 204, 0.22);
-  --sidebar-ring: rgba(199, 199, 204, 0.35);
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #121416;
+    --foreground: #e9e7e2;
+    --card: #171a1c;
+    --card-foreground: #e9e7e2;
+    --popover: #171a1c;
+    --popover-foreground: #e9e7e2;
+    --primary: #f2f0eb;
+    --primary-foreground: #121416;
+    --secondary: #1d2124;
+    --secondary-foreground: #c9c6bf;
+    --muted: #1d2124;
+    --muted-foreground: #a09d96;
+    --accent: #16282c;
+    --accent-foreground: #8fd0dc;
+    --border: #2b3033;
+    --input: #363b3f;
+    --ring: #f2f0eb;
+  }
 }
 
 @theme inline {
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-display:
+    var(--font-dm-sans), var(--font-inter), ui-sans-serif, system-ui,
+    sans-serif;
   --font-mono:
-    "GeistMono", ui-monospace, "SFMono-Regular", "Roboto Mono", Menlo, Monaco,
-    "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace;
-  --text-sm: 0.875rem;
-  --text-base: 0.9375rem;
-  --text-lg: 1rem;
-  --text-xl: 1.125rem;
+    var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -102,38 +77,48 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 }
 
 @layer base {
   * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
+    border-color: var(--border);
   }
-
+  html {
+    background: var(--background);
+    scroll-behavior: smooth;
+  }
   body {
     background-color: var(--background);
     color: var(--foreground);
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
-    line-height: var(--portfolio-line-height);
-    letter-spacing: var(--portfolio-letter-spacing);
+    font-family:
+      var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+      sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection {
+    color: var(--primary-foreground);
+    background: var(--primary);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

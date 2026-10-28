@@ -1,0 +1,4 @@
+Contact: mailto:brayanmc.contacto@gmail.com
+Expires: 2027-10-27T00:00:00.000Z
+Preferred-Languages: en, es
+Canonical: https://v0-personal-portfolio-website-pink-ten.vercel.app/.well-known/security.txt

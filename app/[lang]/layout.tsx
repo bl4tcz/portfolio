@@ -1,7 +1,6 @@
 import type React from "react";
-import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Geist_Mono } from "next/font/google";
+import { DM_Sans, Geist_Mono, Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -13,7 +12,17 @@ import "../globals.css";
 
 const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-geist-mono",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
 });
 
 interface ILangParams {
@@ -109,10 +118,14 @@ export default async function RootLayout({
 
   return (
     <html lang={lang}>
-      <body className={geistMono.variable}>
-        <Suspense fallback={null}>
-          <Navigation lang={lang} labels={dictionary.nav} />
-        </Suspense>
+      <body
+        className={`${geistMono.variable} ${inter.variable} ${dmSans.variable}`}
+      >
+        <Navigation
+            lang={lang}
+            labels={dictionary.nav}
+            cvHref={dictionary.hero.cvHref}
+          />
         {children}
         <Analytics />
       </body>

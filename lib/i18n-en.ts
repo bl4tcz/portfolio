@@ -2,67 +2,82 @@ import type { IDictionary } from "./i18n-types";
 
 export const en: IDictionary = {
   siteDescription:
-    "Bryant Caballero is a Semi-Senior Full Stack Developer working with React, Next.js, React Native, Node.js, and TypeScript. He ships generative-AI features inside products, not just prototypes: a multi-provider layer over Anthropic, OpenAI, and Gemini. He also built the automated quality gates that keep AI-written code honest. Internal platforms, legacy modernization, and cloud on Google Cloud and Firebase.",
-  pageTitles: { projects: "Projects", experience: "Experience" },
-  pageDescriptions: {
-    projects:
-      "Open source projects by Bryant Caballero: SaaS starters, admin platforms, and web applications built with React, Next.js, TypeScript, and Node.js.",
-    experience:
-      "Work history and certifications of Bryant Caballero, Full Stack Developer with experience in React, Next.js, Node.js, TypeScript, and Google Cloud.",
-  },
+    "Bryant Caballero, Senior Full Stack Developer. 4+ years building web and mobile products with React, Node.js, and TypeScript. Remote from Venezuela.",
   nav: {
-    about: "01. About",
-    projects: "02. Projects",
-    experience: "03. Experience",
-    openMenu: "Open navigation menu",
-    closeMenu: "Close navigation menu",
+    experience: "Experience",
+    projects: "Projects",
+    contact: "Contact",
     switchLanguage: "Cambiar idioma a español",
+    cv: "CV",
+    home: "Bryant Caballero, home",
   },
   hero: {
-    role: "Full Stack Developer · AI in Production · Boringly Reliable",
-    availability: "Open to remote roles · Venezuela (GMT-4) · English C1",
-    paragraphs: [
-      "I build web and mobile products with React, Next.js, React Native, and Node.js. Most of my work at Baleares Group lives inside JAD, the internal platform behind 8+ client products in production. There I have also shipped generative-AI features: a multi-provider layer over Anthropic, OpenAI, and Gemini powering tool-calling chat, agents, and an agentic dashboard.",
-      "I like boring code. Standards, predictable pipelines, releases nobody fears. That matters more now that so much code is written by AI, so I wrote the rules AI output has to pass and automated the ~34 quality checks that keep it at the same bar as everything else.",
-    ],
+    role: "Senior Full Stack Developer",
+    summary:
+      "4+ years building web and mobile products with React, Node.js, and TypeScript.",
+    intro:
+      "I like boring code: clear standards, automated checks, and releases nobody is scared of. Now I want to bring that to a secure development role.",
+    location: "Remote · Venezuela (GMT-4) · English C1",
     downloadCv: "Download CV",
     cvHref: "/Bryant_Caballero.pdf",
   },
-  timeline: {
-    label: "Experience",
-    title: "Work History",
-    subtitle:
-      "Platform work, legacy rescues, and cloud migrations at Baleares Group.",
-  },
-  certificates: {
-    label: "Certifications",
-    title: "Continuous Learning",
-    subtitle: "Where I got my computer science fundamentals.",
+  experience: {
+    title: "Experience",
+    role: "Semi-Senior Full Stack Developer",
+    company: "Baleares Group",
+    period: "May 2022 – Oct 2026",
+    highlights: [
+      "Worked on JAD, the internal platform behind 8+ client products, and owned a big part of it: authentication and permissions, keeping each client's data separate, and automated tests.",
+      "Integrated payments with Stripe and Mercado Pago, and electronic invoicing with ARCA (Argentina).",
+      "Built the internal quality modules that keep the code to standard. When the team started coding with AI, I wrote the rules that code had to follow.",
+      "Owned DevOps: per-environment seeds and migrations, and CI quality gates that blocked a deploy if anything failed.",
+      "Migrated all 6 client legacy systems onto JAD in under a month and moved the infrastructure from virtual machines to Cloud Run.",
+    ],
+    stack:
+      "React · React Native · Node.js · TypeScript · PostgreSQL · Stripe · Mercado Pago · Google Cloud · GitHub Actions",
   },
   projects: {
-    label: "Projects",
-    title: "Open Source Highlights",
-    subtitle:
-      "Some of my open source work: platforms, starters, and a few experiments.",
-    viewProject: "View project →",
-    noDescription: "Project description coming soon.",
-    emptyTitle: "Projects are temporarily unavailable",
-    emptyBodyPrefix: "You can browse all of my work directly on",
-    emptyBodyLink: "GitHub",
-  },
-  experienceContent: {
-    entryTitle: "Semi-Senior Full Stack Developer",
-    entryDescription:
-      "Full stack development and requirements analysis for clients in several industries. Web and mobile apps with React, React Native (Expo), Node.js, and TypeScript, plus generative-AI features shipped inside the product.",
-    entryHighlights: [
-      "Core contributor to JAD, the company's internal platform, in on its product and architecture decisions since the foundations. Today it powers 8+ client products in production.",
-      "Shipped generative-AI features inside the product: a multi-provider layer over Anthropic, OpenAI, and Gemini with per-organization BYOK, token streaming, and prompt caching, powering tool-calling chat, configurable agents, and an agentic dashboard that builds KPIs from project data.",
-      "Wrote the rules AI-generated code has to follow and automated ~34 quality checks enforced in three layers (a local hook, CI on every pull request, and a deploy-composition wall), so AI output ships at the same bar as hand-written code.",
-      "Owned authentication and multi-tenant security: JWT, Argon2 hashing, permission-based RBAC, per-organization data isolation, rate limiting, and Zod validation, aligned with OWASP practices.",
-      "Migrated all 6 client legacy systems onto JAD in under a month, working directly with each client. One I ran end to end myself, platform and React Native (Expo) app included, then handed off to the team when I was moved to a larger client.",
-      "Built the automation that brings every project into line with the company's per-environment infrastructure standards on Cloud Run, Cloud SQL, and Firebase Hosting, and migrated the old systems off virtual machines onto it.",
-      "Standardized the delivery process. New features and bug fixes now ship in hours instead of days; client demos in days instead of weeks.",
-      "Worked directly with the CEO and CTO on technical guidelines and architectures for client projects.",
+    title: "Projects",
+    featured: {
+      name: "Rodu",
+      note: "Personal project · live, not launched yet",
+      description:
+        "An app that lets bus cooperatives in Venezuela see their buses on a map and keep track of fares.",
+      href: "https://rodu.criollolabs.com",
+      linkLabel: "See Rodu",
+    },
+    openSourceTitle: "Open source",
+    openSource: [
+      {
+        name: "SaaS Starter",
+        description: "SaaS template with Next.js, Auth.js, Stripe, and Postgres.",
+        href: "https://github.com/eynort/saas-starter",
+        linkLabel: "GitHub",
+      },
+      {
+        name: "Administrator",
+        description:
+          "A base for spinning up admin panels with the basics already done.",
+        href: "https://github.com/eynort/administrator",
+        linkLabel: "GitHub",
+      },
+      {
+        name: "Portfolio",
+        description: "This site, built with Next.js and TypeScript.",
+        href: "https://github.com/eynort/portfolio",
+        linkLabel: "GitHub",
+      },
     ],
+  },
+  security: {
+    title: "Right now",
+    body: "I'm working through Hack The Box's Junior Cybersecurity Analyst path and studying application security (OWASP Top 10) to bring what I already did with permissions and CI checks into a secure development role.",
+  },
+  certificates: {
+    title: "Education",
+  },
+  contact: {
+    title: "Contact",
+    body: "Email is the fastest way to reach me.",
   },
 };
