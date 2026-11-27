@@ -25,7 +25,7 @@ const dmSans = DM_Sans({
   variable: "--font-dm-sans",
 });
 
-const TITLE = "Bryant Caballero | Senior Full Stack Engineer (React, Node.js, TypeScript)";
+const TITLE = "Bryant Caballero | Senior Full Stack Developer (React, Node.js, TypeScript)";
 
 const SKILLS = [
   "React",
@@ -63,8 +63,9 @@ const SKILLS = [
 
 const KEYWORDS = [
   "Bryant Caballero",
-  "Senior Full Stack Engineer",
+  "Senior Full Stack Developer",
   "Full Stack Developer",
+  "Full Stack Engineer",
   "Software Engineer",
   "Desarrollador Full Stack",
   "Remote",
@@ -76,7 +77,7 @@ const PERSON_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Bryant Caballero",
-  jobTitle: "Senior Full Stack Engineer",
+  jobTitle: "Senior Full Stack Developer",
   url: SITE_URL,
   image: `${SITE_URL}/images/profile.jpg`,
   email: "mailto:brayanmc.contacto@gmail.com",

@@ -2,7 +2,7 @@ import type { IDictionary } from "./i18n-types";
 
 export const en: IDictionary = {
   siteDescription:
-    "Bryant Caballero, Senior Full Stack Engineer (React.js, Node.js, TypeScript). 4+ years shipping web and mobile apps with React, React Native, Next.js, PostgreSQL, and Google Cloud. Remote from Venezuela, U.S. Eastern hours.",
+    "Bryant Caballero, Senior Full Stack Developer (React.js, Node.js, TypeScript). 4+ years shipping web and mobile apps with React, React Native, Next.js, PostgreSQL, and Google Cloud. Remote from Venezuela, U.S. Eastern hours.",
   nav: {
     experience: "Experience",
     projects: "Projects",
@@ -12,11 +12,11 @@ export const en: IDictionary = {
     home: "Bryant Caballero, home",
   },
   hero: {
-    role: "Senior Full Stack Engineer",
+    role: "Senior Full Stack Developer",
     summary:
       "4+ years shipping production web and mobile apps with React (React.js), React Native, Node.js, and TypeScript.",
     intro:
-      "I like boring code: clear standards, automated checks, and releases nobody is scared of. Now I want to bring that to a secure development role.",
+      "I like boring code: clear standards, automated checks, and releases nobody is scared of.",
     location: "Remote · Venezuela (GMT-4, U.S. Eastern hours) · English C1",
     downloadCv: "Download CV",
     cvHref: "/Bryant_Caballero.pdf",
@@ -25,7 +25,7 @@ export const en: IDictionary = {
   },
   experience: {
     title: "Experience",
-    role: "Full Stack Developer",
+    role: "Senior Full Stack Developer",
     company: "Baleares Group",
     period: "May 2022 – Oct 2026",
     highlights: [
@@ -71,10 +71,6 @@ export const en: IDictionary = {
         linkLabel: "GitHub",
       },
     ],
-  },
-  security: {
-    title: "Right now",
-    body: "I'm working through Hack The Box's Junior Cybersecurity Analyst path and studying application security (OWASP Top 10) to bring what I already did with permissions and CI checks into a secure development role.",
   },
   certificates: {
     title: "Education",

@@ -44,7 +44,7 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 
 export default async function HomePage({ params }: IHomePageProps) {
   const { lang } = await params;
-  const { hero, experience, projects, security, certificates: education, contact } =
+  const { hero, experience, projects, certificates: education, contact } =
     getDictionary(isLocale(lang) ? lang : "en");
 
   return (
@@ -158,11 +158,6 @@ export default async function HomePage({ params }: IHomePageProps) {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className="pb-16">
-        <SectionTitle>{security.title}</SectionTitle>
-        <p className="text-foreground leading-relaxed">{security.body}</p>
       </section>
 
       <section className="pb-16">

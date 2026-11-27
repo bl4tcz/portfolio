@@ -39,10 +39,6 @@ export interface IDictionary {
     openSourceTitle: string;
     openSource: ILinkItem[];
   };
-  security: {
-    title: string;
-    body: string;
-  };
   certificates: {
     title: string;
   };

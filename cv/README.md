@@ -43,12 +43,12 @@ truthfully, but answer the question that is actually being asked:
 
 Recruiters compare them. Keep these identical:
 
-- Headline: `Senior Full Stack Engineer | React, Node.js, TypeScript`
-- Position: `Full Stack Developer`, Baleares Group, May 2022 - Oct 2026, Remote
+- Headline: `Senior Full Stack Developer | React, Node.js, TypeScript`
+- Position: `Senior Full Stack Developer`, Baleares Group, May 2022 - Oct 2026, Remote
 - Skills section: the same spellings as the CV (React.js, Node.js, TypeScript,
   Next.js, PostgreSQL, GCP, Docker, CI/CD, Generative AI)
-- Open to Work: titles "Full Stack Engineer", "Software Engineer", "Full Stack
-  Developer", "Desarrollador Full Stack"; locations: Remote, United States,
+- Open to Work: titles "Senior Full Stack Developer", "Full Stack Developer",
+  "Full Stack Engineer", "Software Engineer", "Desarrollador Full Stack"; locations: Remote, United States,
   Latin America.
 
 ## Format rules kept on purpose (do not "design" them away)

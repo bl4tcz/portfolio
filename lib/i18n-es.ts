@@ -16,7 +16,7 @@ export const es: IDictionary = {
     summary:
       "Más de 4 años creando apps web y móviles en producción con React (React.js), React Native, Node.js y TypeScript.",
     intro:
-      "Me gusta el código aburrido: estándares claros, controles automáticos y releases que no dan miedo. Ahora quiero llevar eso a un rol de desarrollo seguro.",
+      "Me gusta el código aburrido: estándares claros, controles automáticos y releases que no dan miedo.",
     location: "Remoto · Venezuela (GMT-4) · Inglés avanzado (C1)",
     downloadCv: "Descargar CV",
     cvHref: "/Bryant_Caballero_ES.pdf",
@@ -25,7 +25,7 @@ export const es: IDictionary = {
   },
   experience: {
     title: "Experiencia",
-    role: "Desarrollador Full Stack",
+    role: "Desarrollador Full Stack Senior",
     company: "Baleares Group",
     period: "May 2022 – Oct 2026",
     highlights: [
@@ -71,10 +71,6 @@ export const es: IDictionary = {
         linkLabel: "GitHub",
       },
     ],
-  },
-  security: {
-    title: "Ahora mismo",
-    body: "Estoy haciendo el path Junior Cybersecurity Analyst de Hack The Box y estudiando seguridad de aplicaciones (OWASP Top 10) para llevar a un rol de desarrollo seguro lo que ya hacía con permisos y controles en CI.",
   },
   certificates: {
     title: "Formación",
