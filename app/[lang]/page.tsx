@@ -78,6 +78,13 @@ export default async function HomePage({ params }: IHomePageProps) {
             {hero.downloadCv}
           </a>
           <a
+            href={hero.docxHref}
+            download
+            className="border-border hover:border-foreground inline-flex h-11 items-center rounded-full border px-5 text-sm font-semibold transition-colors"
+          >
+            {hero.downloadDocx}
+          </a>
+          <a
             href={LINKEDIN}
             target="_blank"
             rel="noopener noreferrer"

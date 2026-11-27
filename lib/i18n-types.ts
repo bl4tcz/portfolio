@@ -22,6 +22,8 @@ export interface IDictionary {
     location: string;
     downloadCv: string;
     cvHref: string;
+    downloadDocx: string;
+    docxHref: string;
   };
   experience: {
     title: string;

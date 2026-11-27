@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "build": "next build",
+    "cv": "bash scripts/build-cv.sh && python3 scripts/check-cv-keywords.py",
     "dev": "next dev",
     "lint": "eslint .",
     "start": "next start"

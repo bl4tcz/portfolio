@@ -25,6 +25,70 @@ const dmSans = DM_Sans({
   variable: "--font-dm-sans",
 });
 
+const TITLE = "Bryant Caballero | Senior Full Stack Engineer (React, Node.js, TypeScript)";
+
+const SKILLS = [
+  "React",
+  "React.js",
+  "ReactJS",
+  "Next.js",
+  "React Native",
+  "Expo",
+  "Node.js",
+  "NodeJS",
+  "Express.js",
+  "TypeScript",
+  "JavaScript",
+  "PostgreSQL",
+  "Redis",
+  "tRPC",
+  "REST API",
+  "Google Cloud Platform (GCP)",
+  "AWS",
+  "Docker",
+  "CI/CD",
+  "GitHub Actions",
+  "Vitest",
+  "Playwright",
+  "RBAC",
+  "OAuth 2.0",
+  "JWT",
+  "OWASP Top 10",
+  "Generative AI",
+  "LLM",
+  "OpenAI",
+  "Anthropic Claude",
+  "Stripe",
+];
+
+const KEYWORDS = [
+  "Bryant Caballero",
+  "Senior Full Stack Engineer",
+  "Full Stack Developer",
+  "Software Engineer",
+  "Desarrollador Full Stack",
+  "Remote",
+  "Latin America",
+  ...SKILLS,
+];
+
+const PERSON_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Bryant Caballero",
+  jobTitle: "Senior Full Stack Engineer",
+  url: SITE_URL,
+  image: `${SITE_URL}/images/profile.jpg`,
+  email: "mailto:brayanmc.contacto@gmail.com",
+  address: { "@type": "PostalAddress", addressCountry: "VE" },
+  knowsLanguage: ["en", "es"],
+  knowsAbout: SKILLS,
+  sameAs: [
+    "https://www.linkedin.com/in/bryantdev/",
+    "https://github.com/eynort",
+  ],
+};
+
 interface ILangParams {
   params: Promise<{ lang: string }>;
 }
@@ -43,22 +107,11 @@ export async function generateMetadata({
   return {
     metadataBase: new URL(SITE_URL),
     title: {
-      default: "Bryant Caballero — Full Stack Developer",
+      default: TITLE,
       template: "%s — Bryant Caballero",
     },
     description: dictionary.siteDescription,
-    keywords: [
-      "Bryant Caballero",
-      "Full Stack Developer",
-      "React",
-      "Next.js",
-      "Node.js",
-      "TypeScript",
-      "Google Cloud",
-      "Software Engineer",
-      "Legacy Modernization",
-      "AI-Assisted Engineering",
-    ],
+    keywords: KEYWORDS,
     authors: [{ name: "Bryant Caballero", url: SITE_URL }],
     alternates: {
       canonical: `/${locale}`,
@@ -67,15 +120,15 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       url: `${SITE_URL}/${locale}`,
-      title: "Bryant Caballero — Full Stack Developer",
+      title: TITLE,
       description: dictionary.siteDescription,
       siteName: "Bryant Caballero",
-      locale: locale === "es" ? "es_ES" : "en_US",
+      locale: locale === "es" ? "es_419" : "en_US",
       images: [{ url: "/images/profile.jpg", alt: "Bryant Caballero" }],
     },
     twitter: {
       card: "summary",
-      title: "Bryant Caballero — Full Stack Developer",
+      title: TITLE,
       description: dictionary.siteDescription,
       images: ["/images/profile.jpg"],
     },
@@ -126,6 +179,10 @@ export default async function RootLayout({
             labels={dictionary.nav}
             cvHref={dictionary.hero.cvHref}
           />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
+        />
         {children}
         <Analytics />
       </body>

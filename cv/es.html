@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Bryant Caballero - CV</title>
+    <meta name="author" content="Bryant Caballero" />
+    <meta name="subject" content="Desarrollador Full Stack Senior (React, Node.js, TypeScript)" />
+    <meta
+      name="keywords"
+      content="Desarrollador Full Stack, Full Stack Developer, Ingeniero de Software, React, React.js, Node.js, TypeScript, JavaScript, Next.js, React Native, PostgreSQL, GCP, CI/CD, IA generativa"
+    />
+    <link rel="stylesheet" href="cv.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Bryant Caballero</h1>
+      <p class="headline">Desarrollador Full Stack Senior | React, Node.js, TypeScript</p>
+      <p class="contact">
+        <a href="tel:+584161825607">+58 416 182 5607</a> |
+        <a href="mailto:brayanmc.contacto@gmail.com">brayanmc.contacto@gmail.com</a> |
+        <a href="https://www.linkedin.com/in/bryantdev/">linkedin.com/in/bryantdev</a> |
+        <a href="https://github.com/eynort">github.com/eynort</a>
+      </p>
+      <p><a href="https://dev.criollolabs.com">dev.criollolabs.com</a> | Venezuela | Remoto, GMT-4 | Inglés: avanzado (C1) | Español: nativo</p>
+    </header>
+
+    <section>
+      <h2>Perfil Profesional</h2>
+      <p>
+        Desarrollador Full Stack (Full Stack Developer) e Ingeniero de Software con más de 4 años
+        creando aplicaciones web y
+        móviles en producción con React (React.js), React Native, Node.js y TypeScript sobre
+        PostgreSQL y Google Cloud Platform (GCP). Responsable de autenticación, control de acceso
+        basado en roles (RBAC), aislamiento de datos multi-tenant, pagos y CI/CD de una plataforma
+        usada por 8+ productos de clientes. Experiencia en IA generativa (LLM) con OpenAI,
+        Anthropic Claude y Google Gemini. Estudiando seguridad de aplicaciones (OWASP Top 10).
+      </p>
+    </section>
+
+    <section class="skills">
+      <h2>Habilidades Técnicas</h2>
+      <p><b>Lenguajes de programación:</b> TypeScript, JavaScript (JS, ES6+), SQL, HTML/CSS (HTML5, CSS3)</p>
+      <p>
+        <b>Frontend y móvil:</b> React (React.js, ReactJS), Next.js (NextJS), React Native, Expo (iOS, Android), Vite, TanStack Query
+        (React Query), Tailwind CSS
+      </p>
+      <p>
+        <b>Backend:</b> Node.js (NodeJS), Express.js, Hono, tRPC, API REST (RESTful), WebSockets, monorepos
+        (Turborepo)
+      </p>
+      <p><b>Bases de datos:</b> PostgreSQL (Postgres), Redis, Drizzle ORM, migraciones SQL</p>
+      <p>
+        <b>Cloud y DevOps:</b> Google Cloud Platform (GCP): Cloud Run, Cloud SQL; Firebase; AWS S3;
+        Cloudflare Workers; Docker; GitHub Actions; CI/CD; Git
+      </p>
+      <p>
+        <b>Testing:</b> Vitest, Jest, Playwright, pruebas unitarias, de integración y end-to-end (E2E),
+        automatización de pruebas
+      </p>
+      <p>
+        <b>Seguridad:</b> autenticación (JWT, OAuth 2.0), RBAC, multi-tenant, validación de entradas
+        (Zod), rate limiting, OWASP Top 10
+      </p>
+      <p>
+        <b>Inteligencia artificial:</b> IA generativa, LLM (APIs de OpenAI, Anthropic Claude,
+        Google Gemini), agentes de IA, prompt engineering
+      </p>
+      <p><b>Pagos:</b> Stripe, Mercado Pago, facturación electrónica (ARCA, Argentina)</p>
+      <p><b>Metodologías:</b> Agile, Scrum, Jira, code review, pull requests</p>
+    </section>
+
+    <section>
+      <h2>Experiencia Laboral</h2>
+      <p class="role">Desarrollador Full Stack | Baleares Group | Remoto</p>
+      <p class="meta">Mayo 2022 - Octubre 2026</p>
+      <ul>
+        <li>
+          Construí y mantuve JAD, plataforma interna modular (TypeScript, Node.js, React,
+          PostgreSQL) publicada como paquetes versionados y usada por 8+ productos de clientes.
+        </li>
+        <li>
+          Lideré autenticación y autorización: JWT, hashing de contraseñas con Argon2, control de
+          acceso basado en roles (RBAC) y aislamiento multi-tenant automático, con validación de entradas (Zod) y rate limiting según prácticas OWASP.
+        </li>
+        <li>
+          Diseñé pipelines de CI/CD en GitHub Actions para Development, Staging y Production con
+          migraciones de base de datos por ambiente y quality gates que bloquean despliegues fallidos:
+          400+ ejecuciones y 190+ despliegues automatizados.
+        </li>
+        <li>
+          Desarrollé funcionalidades de IA generativa: una capa LLM multi-proveedor sobre OpenAI,
+          Anthropic Claude y Google Gemini con streaming de tokens y prompt caching, para chat con
+          tool calling, agentes de IA configurables y un dashboard analítico conversacional; definí
+          estándares para código generado con IA y ~34 controles automáticos por pull request.
+        </li>
+        <li>
+          Migré 6 sistemas legacy de clientes a la plataforma en menos de 1 mes, incluida una app
+          móvil en React Native (Expo), y llevé la infraestructura de máquinas virtuales a Google
+          Cloud Run y Cloud SQL, reduciendo costos operativos.
+        </li>
+        <li>
+          Integré pagos con Stripe y Mercado Pago y facturación electrónica con ARCA (Argentina);
+          trabajé con el CEO y el CTO en la arquitectura y reduje el tiempo de corrección de bugs de
+          días a horas.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Proyectos</h2>
+      <p class="project">
+        <b>Rodu | Fundador y desarrollador | rodu.criollolabs.com</b><br />
+        Aplicación web progresiva (PWA) de seguimiento de flota y control de pasajes para cooperativas
+        de transporte en Venezuela. RBAC, datos aislados por cooperativa y más de 2.000 pruebas
+        automatizadas (Vitest, Playwright) en CI con GitHub Actions. React, TypeScript, Hono, tRPC,
+        PostgreSQL, Drizzle ORM, Cloudflare Workers.
+      </p>
+      <p class="project">
+        <b>SaaS Starter | Open source | github.com/eynort/saas-starter</b><br />
+        Plantilla SaaS full stack: Next.js, TypeScript, Auth.js (OAuth 2.0), suscripciones con Stripe,
+        PostgreSQL, en Vercel.
+      </p>
+    </section>
+
+    <section>
+      <h2>Educación y Certificaciones</h2>
+      <ul>
+        <li>CS50: Introduction to Computer Science | Harvard University (edX) | 2024</li>
+        <li>Junior Cybersecurity Analyst Path (en curso) | Hack The Box Academy | 2026</li>
+        <li>
+          JavaScript Algorithms and Data Structures; Responsive Web Design | freeCodeCamp | 2021
+        </li>
+      </ul>
+    </section>
+  </body>
+</html>
