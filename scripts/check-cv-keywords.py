@@ -44,7 +44,7 @@ GROUPS = {
     "Auth": ["JWT", "OAuth 2.0", "OAuth", "RBAC"],
     "Security": ["OWASP", "OWASP Top 10", "multi-tenant"],
     "Generative AI": ["Generative AI", "LLM", "OpenAI", "Anthropic", "Claude", "Gemini", "AI agents"],
-    "Agile": ["Agile", "Scrum", "Jira"],
+    "Agile": ["Agile", "Scrum", "sprints", "Jira"],
     "Phone": ["+58 416 182 5607"],
     "Payments": ["Stripe", "Mercado Pago"],
     "Mobile": ["iOS", "Android", "mobile"],
