@@ -67,7 +67,7 @@ export function buildLlmsTxt() {
 export function buildLlmsFullTxt() {
   const { experience, projects } = en;
   return [
-    `# ${PERSON_NAME}: Senior Full Stack Developer`,
+    `# ${PERSON_NAME}: Senior Full Stack Developer in Venezuela`,
     "",
     `> ${ENTITY}`,
     "",

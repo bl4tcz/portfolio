@@ -14,7 +14,7 @@ export const en: IDictionary = {
   hero: {
     role: "Senior Full Stack Developer",
     summary:
-      "4+ years shipping production web and mobile apps with React (React.js), React Native, Node.js, and TypeScript.",
+      "Full Stack Developer based in Venezuela, with 4+ years shipping production web and mobile apps with React (React.js), React Native, Node.js, and TypeScript.",
     intro:
       "I like boring code: clear standards, automated checks, and releases nobody is scared of.",
     location: "Remote · Venezuela (GMT-4, U.S. Eastern hours) · English C1",

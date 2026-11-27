@@ -79,17 +79,17 @@ const SEO_COPY: Record<
   { title: string; description: string; jobTitle: string; ogLocale: string; inLanguage: string }
 > = {
   en: {
-    title: "Bryant Caballero | Senior Full Stack Developer (React, Node.js)",
+    title: "Senior Full Stack Developer in Venezuela | Bryant Caballero",
     description:
-      "Senior Full Stack Developer with 4+ years shipping production web and mobile apps with React, Next.js, React Native, Node.js, TypeScript, PostgreSQL and GCP.",
+      "Bryant Caballero, Senior Full Stack Developer in Venezuela. 4+ years building web and mobile apps with React, Next.js, Node.js and TypeScript. Remote.",
     jobTitle: "Senior Full Stack Developer",
     ogLocale: "en_US",
     inLanguage: "en",
   },
   es: {
-    title: "Bryant Caballero | Desarrollador Full Stack Senior (React, Node.js)",
+    title: "Desarrollador Full Stack Senior en Venezuela | Bryant Caballero",
     description:
-      "Desarrollador Full Stack Senior con más de 4 años creando apps web y móviles en producción con React, Next.js, React Native, Node.js, TypeScript, PostgreSQL y GCP.",
+      "Bryant Caballero, Desarrollador Full Stack Senior en Venezuela. Más de 4 años creando apps web y móviles con React, Next.js, Node.js y TypeScript. Remoto.",
     jobTitle: "Desarrollador Full Stack Senior",
     ogLocale: "es_419",
     inLanguage: "es",

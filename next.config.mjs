@@ -42,6 +42,13 @@ const nextConfig = {
   // The site is a single page; old section routes redirect permanently (308).
   async redirects() {
     return [
+      // Old Vercel URL (still indexed with an outdated CV): consolidate on the custom domain.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "v0-personal-portfolio-website-pink-ten.vercel.app" }],
+        destination: "https://dev.criollolabs.com/:path*",
+        permanent: true,
+      },
       { source: "/:lang(en|es)/projects", destination: "/:lang#projects", permanent: true },
       { source: "/:lang(en|es)/experience", destination: "/:lang#experience", permanent: true },
     ];
