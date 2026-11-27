@@ -1,7 +1,14 @@
 import Image from "next/image";
 
 import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
-import { EMAIL, GITHUB_URL, LINKEDIN_URL, buildJsonLd, getSeoCopy } from "@/lib/seo";
+import {
+  CERTIFICATES as certificates,
+  EMAIL,
+  GITHUB_URL,
+  LINKEDIN_URL,
+  buildJsonLd,
+  getSeoCopy,
+} from "@/lib/seo";
 
 interface IHomePageProps {
   params: Promise<{ lang: string }>;
@@ -12,26 +19,6 @@ const GITHUB = GITHUB_URL;
 // Build time of the static page, used as ProfilePage.dateModified.
 const BUILT_AT = new Date().toISOString();
 
-const certificates = [
-  {
-    name: "CS50: Introduction to Computer Science",
-    issuer: "Harvard University",
-    year: "2024",
-    href: "https://certificates.cs50.io/ac058300-240f-4a0b-b236-50501cb1f624.png?size=letter",
-  },
-  {
-    name: "JavaScript Algorithms and Data Structures",
-    issuer: "freeCodeCamp",
-    year: "2021",
-    href: "https://www.freecodecamp.org/espanol/certification/bryantdev_/javascript-algorithms-and-data-structures",
-  },
-  {
-    name: "Responsive Web Design",
-    issuer: "freeCodeCamp",
-    year: "2021",
-    href: "https://www.freecodecamp.org/espanol/certification/bryantdev_/responsive-web-design",
-  },
-];
 
 const linkClassName =
   "text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground";

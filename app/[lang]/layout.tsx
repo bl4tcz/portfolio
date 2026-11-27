@@ -30,6 +30,9 @@ interface ILangParams {
   params: Promise<{ lang: string }>;
 }
 
+// Only /en and /es exist; anything else (e.g. /llms.txt) must not be captured as a locale.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
@@ -53,6 +56,8 @@ export async function generateMetadata({
     alternates: {
       canonical: pageUrl(locale),
       languages: { en: pageUrl("en"), es: pageUrl("es"), "x-default": pageUrl("en") },
+      // Markdown profile for LLM crawlers (llms.txt convention).
+      types: { "text/markdown": `${SITE_URL}/llms.txt` },
     },
     robots: {
       index: true,

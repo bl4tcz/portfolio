@@ -179,6 +179,26 @@ is_png = body[:8] == b"\x89PNG\r\n\x1a\n"
 width, height = int.from_bytes(body[16:20], "big"), int.from_bytes(body[20:24], "big")
 check(status == 200 and is_png and (width, height) == (1200, 630), f"/og.png is a 1200x630 PNG ({status}, {width}x{height}, {len(body)} bytes)")
 
+for path in ["/llms.txt", "/llms-full.txt"]:
+    status, headers, body = fetch(path)
+    text = body.decode("utf-8", "replace")
+    ctype = headers.get("Content-Type") or headers.get("content-type") or ""
+    check(status == 200 and "markdown" in ctype, f"{path} responds 200 as {ctype}")
+    check(text.startswith("# Bryant Caballero") and "Senior Full Stack Developer" in text and "undefined" not in text, f"{path} has the entity profile ({len(text)} chars)")
+check("GPTBot" in robots and "ClaudeBot" in robots and "PerplexityBot" in robots, "robots.txt explicitly allows AI crawlers")
+for ua in ["GPTBot/1.1", "OAI-SearchBot/1.0", "ClaudeBot/1.0", "Claude-SearchBot/1.0", "PerplexityBot/1.0", "bingbot/2.0", "Googlebot/2.1"]:
+    request = urllib.request.Request(BASE + "/en", headers={"User-Agent": f"Mozilla/5.0 (compatible; {ua})"})
+    try:
+        code = urllib.request.urlopen(request, timeout=15).status
+    except urllib.error.HTTPError as error:
+        code = error.code
+    check(code == 200, f"{ua} gets 200 on /en")
+import glob, os
+keys = [os.path.basename(k)[:-4] for k in glob.glob(os.path.join(os.path.dirname(__file__), "..", "public", "*.txt")) if len(os.path.basename(k)) == 36]
+for key in keys:
+    status, _, body = fetch(f"/{key}.txt")
+    check(status == 200 and body.decode().strip() == key, f"IndexNow key file /{key}.txt served")
+
 status, headers, _ = fetch("/manifest.webmanifest")
 check(status == 200, "/manifest.webmanifest responds 200")
 

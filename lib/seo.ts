@@ -7,6 +7,27 @@ export const LINKEDIN_URL = "https://www.linkedin.com/in/bryantdev/";
 export const GITHUB_URL = "https://github.com/eynort";
 export const SAME_AS = [LINKEDIN_URL, GITHUB_URL];
 
+export const CERTIFICATES = [
+  {
+    name: "CS50: Introduction to Computer Science",
+    issuer: "Harvard University",
+    year: "2024",
+    href: "https://certificates.cs50.io/ac058300-240f-4a0b-b236-50501cb1f624.png?size=letter",
+  },
+  {
+    name: "JavaScript Algorithms and Data Structures",
+    issuer: "freeCodeCamp",
+    year: "2021",
+    href: "https://www.freecodecamp.org/espanol/certification/bryantdev_/javascript-algorithms-and-data-structures",
+  },
+  {
+    name: "Responsive Web Design",
+    issuer: "freeCodeCamp",
+    year: "2021",
+    href: "https://www.freecodecamp.org/espanol/certification/bryantdev_/responsive-web-design",
+  },
+];
+
 export const OG_IMAGE = {
   url: "/og.png",
   width: 1200,
