@@ -59,6 +59,8 @@ export async function generateMetadata({
       // Markdown profile for LLM crawlers (llms.txt convention).
       types: { "text/markdown": `${SITE_URL}/llms.txt` },
     },
+    // Google Search Console ownership (URL-prefix property https://dev.criollolabs.com/).
+    verification: { google: "a2MCdCYaKOs4Z6t5ZR4bPrB49Pu72PJ3DO-PV7x8ZC8" },
     robots: {
       index: true,
       follow: true,
