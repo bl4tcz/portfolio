@@ -39,6 +39,13 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  // The site is a single page; old section routes redirect permanently (308).
+  async redirects() {
+    return [
+      { source: "/:lang(en|es)/projects", destination: "/:lang#projects", permanent: true },
+      { source: "/:lang(en|es)/experience", destination: "/:lang#experience", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 
 import { Navigation } from "@/components/navigation";
 import { getDictionary, isLocale, locales, type Locale } from "@/lib/i18n";
+import { KNOWS_ABOUT, OG_IMAGE, PERSON_NAME, getSeoCopy, pageUrl } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
 import "../globals.css";
@@ -25,71 +26,6 @@ const dmSans = DM_Sans({
   variable: "--font-dm-sans",
 });
 
-const TITLE = "Bryant Caballero | Senior Full Stack Developer (React, Node.js, TypeScript)";
-
-const SKILLS = [
-  "React",
-  "React.js",
-  "ReactJS",
-  "Next.js",
-  "React Native",
-  "Expo",
-  "Node.js",
-  "NodeJS",
-  "Express.js",
-  "TypeScript",
-  "JavaScript",
-  "PostgreSQL",
-  "Redis",
-  "tRPC",
-  "REST API",
-  "Google Cloud Platform (GCP)",
-  "AWS",
-  "Docker",
-  "CI/CD",
-  "GitHub Actions",
-  "Vitest",
-  "Playwright",
-  "RBAC",
-  "OAuth 2.0",
-  "JWT",
-  "OWASP Top 10",
-  "Generative AI",
-  "LLM",
-  "OpenAI",
-  "Anthropic Claude",
-  "Stripe",
-];
-
-const KEYWORDS = [
-  "Bryant Caballero",
-  "Senior Full Stack Developer",
-  "Full Stack Developer",
-  "Full Stack Engineer",
-  "Software Engineer",
-  "Desarrollador Full Stack",
-  "Remote",
-  "Latin America",
-  ...SKILLS,
-];
-
-const PERSON_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Bryant Caballero",
-  jobTitle: "Senior Full Stack Developer",
-  url: SITE_URL,
-  image: `${SITE_URL}/images/profile.jpg`,
-  email: "mailto:brayanmc.contacto@gmail.com",
-  address: { "@type": "PostalAddress", addressCountry: "VE" },
-  knowsLanguage: ["en", "es"],
-  knowsAbout: SKILLS,
-  sameAs: [
-    "https://www.linkedin.com/in/bryantdev/",
-    "https://github.com/eynort",
-  ],
-};
-
 interface ILangParams {
   params: Promise<{ lang: string }>;
 }
@@ -103,35 +39,49 @@ export async function generateMetadata({
 }: ILangParams): Promise<Metadata> {
   const { lang } = await params;
   const locale: Locale = isLocale(lang) ? lang : "en";
-  const dictionary = getDictionary(locale);
+
+  const seo = getSeoCopy(locale);
+  const ogImage = { ...OG_IMAGE, alt: `${PERSON_NAME}, ${seo.jobTitle}` };
 
   return {
     metadataBase: new URL(SITE_URL),
-    title: {
-      default: TITLE,
-      template: "%s — Bryant Caballero",
-    },
-    description: dictionary.siteDescription,
-    keywords: KEYWORDS,
-    authors: [{ name: "Bryant Caballero", url: SITE_URL }],
+    title: { default: seo.title, template: `%s | ${PERSON_NAME}` },
+    description: seo.description,
+    keywords: [PERSON_NAME, seo.jobTitle, "Full Stack Developer", "Software Engineer", ...KNOWS_ABOUT],
+    authors: [{ name: PERSON_NAME, url: SITE_URL }],
+    creator: PERSON_NAME,
     alternates: {
-      canonical: `/${locale}`,
-      languages: { en: "/en", es: "/es" },
+      canonical: pageUrl(locale),
+      languages: { en: pageUrl("en"), es: pageUrl("es"), "x-default": pageUrl("en") },
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-snippet": -1,
+        "max-image-preview": "large",
+        "max-video-preview": -1,
+      },
     },
     openGraph: {
-      type: "website",
-      url: `${SITE_URL}/${locale}`,
-      title: TITLE,
-      description: dictionary.siteDescription,
-      siteName: "Bryant Caballero",
-      locale: locale === "es" ? "es_419" : "en_US",
-      images: [{ url: "/images/profile.jpg", alt: "Bryant Caballero" }],
+      type: "profile",
+      firstName: "Bryant",
+      lastName: "Caballero",
+      url: pageUrl(locale),
+      title: seo.title,
+      description: seo.description,
+      siteName: PERSON_NAME,
+      locale: seo.ogLocale,
+      alternateLocale: locale === "es" ? ["en_US"] : ["es_419"],
+      images: [ogImage],
     },
     twitter: {
-      card: "summary",
-      title: TITLE,
-      description: dictionary.siteDescription,
-      images: ["/images/profile.jpg"],
+      card: "summary_large_image",
+      title: seo.title,
+      description: seo.description,
+      images: [ogImage],
     },
     icons: {
       icon: [
@@ -180,10 +130,6 @@ export default async function RootLayout({
             labels={dictionary.nav}
             cvHref={dictionary.hero.cvHref}
           />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
-        />
         {children}
         <Analytics />
       </body>

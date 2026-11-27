@@ -1,14 +1,16 @@
 import Image from "next/image";
 
-import { getDictionary, isLocale } from "@/lib/i18n";
+import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, buildJsonLd, getSeoCopy } from "@/lib/seo";
 
 interface IHomePageProps {
   params: Promise<{ lang: string }>;
 }
 
-const EMAIL = "brayanmc.contacto@gmail.com";
-const LINKEDIN = "https://www.linkedin.com/in/bryantdev/";
-const GITHUB = "https://github.com/eynort";
+const LINKEDIN = LINKEDIN_URL;
+const GITHUB = GITHUB_URL;
+// Build time of the static page, used as ProfilePage.dateModified.
+const BUILT_AT = new Date().toISOString();
 
 const certificates = [
   {
@@ -44,15 +46,25 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 
 export default async function HomePage({ params }: IHomePageProps) {
   const { lang } = await params;
+  const locale: Locale = isLocale(lang) ? lang : "en";
+  const jsonLd = buildJsonLd(locale, BUILT_AT);
+  const { jobTitle } = getSeoCopy(locale);
   const { hero, experience, projects, certificates: education, contact } =
-    getDictionary(isLocale(lang) ? lang : "en");
+    getDictionary(locale);
 
   return (
     <main className="mx-auto w-full max-w-2xl px-5 pb-24">
+      <script
+        type="application/ld+json"
+        // JSON-LD is data, not executable script; "<" is escaped so content can't close the tag.
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <section className="flex flex-col gap-6 pt-16 pb-20 sm:pt-24">
         <Image
           src="/images/profile.jpg"
-          alt="Bryant Caballero"
+          alt={`Bryant Caballero, ${jobTitle}`}
           width={128}
           height={128}
           priority
@@ -87,7 +99,7 @@ export default async function HomePage({ params }: IHomePageProps) {
           <a
             href={LINKEDIN}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="me noopener noreferrer"
             className="border-border hover:border-foreground inline-flex h-11 items-center rounded-full border px-5 text-sm font-semibold transition-colors"
           >
             LinkedIn
@@ -194,7 +206,7 @@ export default async function HomePage({ params }: IHomePageProps) {
           <a
             href={LINKEDIN}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="me noopener noreferrer"
             className={linkClassName}
           >
             LinkedIn
@@ -202,7 +214,7 @@ export default async function HomePage({ params }: IHomePageProps) {
           <a
             href={GITHUB}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="me noopener noreferrer"
             className={linkClassName}
           >
             GitHub
